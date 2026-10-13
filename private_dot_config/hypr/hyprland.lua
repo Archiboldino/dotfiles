@@ -396,6 +396,12 @@ hl.bind(mainMod .. " + G", hl.dsp.window.tag({ tag = "game" }))
 
 -- Window rules
 hl.window_rule({
+	name = "suppress-initial-maximize",
+	match = { class = ".*" },
+	suppress_event = "maximize",
+})
+
+hl.window_rule({
 	name = "telegram_media_float",
 	float = true,
 	match = {

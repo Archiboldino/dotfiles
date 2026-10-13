@@ -17,7 +17,7 @@ return {
       },
     },
   },
-  { "nvim-mini/mini.align", version = "*", config = true, event = { "BufReadPost", "BufNewFile" } },
+  { "nvim-mini/mini.align", version = "*", config = true, event = { "BufReadPost", "BufNewFile" }, keys = "ga" },
   {
     "folke/snacks.nvim",
     ---@type snacks.Config
