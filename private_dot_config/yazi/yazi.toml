@@ -14,6 +14,8 @@ prepend_preloaders = [
 
 [mgr]
 linemode = "size"
+sort_by = "mtime"
+sort_reverse = true
 
 [opener]
 open = [
