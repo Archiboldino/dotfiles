@@ -1,0 +1,8 @@
+#!/bin/sh
+REPO=/run/media/archibold/hehe/BAK
+PW=$HOME/.config/restic/pass
+[ -f "$REPO/config" ] || exit 0 # SSD not plugged in
+
+restic -r "$REPO" --password-file "$PW" backup ~/PROG ~/Documents ~/Pictures --exclude-caches --exclude node_modules
+restic -r "$REPO" --password-file "$PW" forget --prune \
+  --keep-daily 7 --keep-weekly 4 --keep-monthly 6
