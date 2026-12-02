@@ -33,3 +33,6 @@ alias chel="lazygit -p ~/.local/share/chezmoi/"
 alias g=git
 alias diff="nvim -d"
 alias yas="yes | yay"
+
+alias today="curl -s 'https://app.yasno.ua/api/blackout-service/public/shutdowns/regions/25/dsos/902/planned-outages' | jq '.[\"27.1\"].today.slots.[] | select(.type == \"Definite\") | .start |= (. * 60 | strftime(\"%H:%M\")) | .end |= (. * 60 | strftime(\"%H:%M\"))'"
+alias tomorrow="curl -s 'https://app.yasno.ua/api/blackout-service/public/shutdowns/regions/25/dsos/902/planned-outages' | jq '.[\"27.1\"].tomorrow.slots.[] | select(.type == \"Definite\") | .start |= (. * 60 | strftime(\"%H:%M\")) | .end |= (. * 60 | strftime(\"%H:%M\"))'"

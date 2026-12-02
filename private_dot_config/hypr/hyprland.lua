@@ -258,7 +258,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("uwsm-app -- dolphin"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind("CTRL + grave", hl.dsp.exec_cmd("kitten quick-access-terminal"))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("screenshot"))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("waytator --screenshot area --close-on-copy"))
 hl.bind("CTRL + SHIFT + " .. mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
 -- hl.bind("CTRL + " .. mainMod .. " + M", hl.dsp.workspace.toggle_special())
 -- hl.bind(mainMod .. " + N", hl.dsp.window.move({ workspace = "special" }))
@@ -445,6 +445,7 @@ hl.window_rule({ match = { class = ".*pavucontrol.*" }, tag = "+popup" })
 hl.window_rule({ match = { class = ".*blueman-manager.*" }, tag = "+popup" })
 hl.window_rule({ match = { class = ".*iwgtk.*" }, tag = "+popup" })
 hl.window_rule({ match = { class = ".*xfce4-power-manager-settings.*" }, tag = "+popup" })
+hl.window_rule({ match = { title = "Waytator" }, tag = "+popup" })
 hl.window_rule({
 	match = { tag = "popup" },
 	float = true,
