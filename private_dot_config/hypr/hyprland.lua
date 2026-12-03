@@ -505,6 +505,7 @@ hl.workspace_rule({ workspace = "3", layout = "scrolling", gaps_out = 0, gaps_in
 hl.workspace_rule({ workspace = "2", layout = "scrolling", gaps_out = 0, gaps_in = 0, no_rounding = true })
 hl.workspace_rule({ workspace = "7", layout = "scrolling", gaps_out = 0, gaps_in = 0, no_rounding = true })
 hl.workspace_rule({ workspace = "8", layout = "scrolling", gaps_out = 0, gaps_in = 0, no_rounding = true })
+hl.workspace_rule({ workspace = "10", layout = "scrolling", gaps_out = 0, gaps_in = 0, no_rounding = true })
 
 -- stylua: ignore
 
