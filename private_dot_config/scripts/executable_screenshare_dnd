@@ -1,0 +1,19 @@
+#!/bin/bash
+MARK="${XDG_RUNTIME_DIR:-/tmp}/screenshare_dnd"
+
+exec 9>"$MARK.lock"
+flock 9
+
+case "$1" in
+on)
+  if [ ! -e "$MARK" ] && [ "$(swaync-client -D)" = "false" ]; then
+    swaync-client -dn >/dev/null && touch "$MARK"
+  fi
+  ;;
+off)
+  if [ -e "$MARK" ]; then
+    rm -f "$MARK"
+    swaync-client -df >/dev/null
+  fi
+  ;;
+esac

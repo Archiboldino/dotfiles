@@ -61,6 +61,7 @@ tooltip {
 #language,
 #tray,
 #custom-kdeconnect,
+#custom-notifications,
 #backlight {
   /*opacity: 0.8;*/
   /*padding: 0px 5px;*/
@@ -106,6 +107,21 @@ tooltip {
   padding-right: 0px;
 }
 
+#custom-notifications {
+  color: #cba6f7;
+  margin-right: 10px;
+}
+
+#custom-notifications.none,
+#custom-notifications.dnd-none {
+  opacity: 0.5;
+}
+
+#custom-notifications.dnd-notification,
+#custom-notifications.dnd-none {
+  color: #f38ba8;
+}
+
 #custom-power_profile {
   color: #a6e3a1;
   /*border-left: 0px;*/
@@ -127,7 +143,7 @@ tooltip {
   color: #fab387;
   /*border-radius: 20px;*/
   margin-left: 5px;
-  margin-right: 10px;
+  /*margin-right: 10px;*/
   /*border-right: 0px;*/
   transition: 0.3s;
   padding-left: 7px;

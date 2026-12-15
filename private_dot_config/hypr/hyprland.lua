@@ -446,6 +446,7 @@ hl.window_rule({ match = { class = ".*blueman-manager.*" }, tag = "+popup" })
 hl.window_rule({ match = { class = ".*iwgtk.*" }, tag = "+popup" })
 hl.window_rule({ match = { class = ".*xfce4-power-manager-settings.*" }, tag = "+popup" })
 hl.window_rule({ match = { title = "Waytator" }, tag = "+popup" })
+hl.window_rule({ match = { class = "hyprland-share-picker" }, tag = "+popup" })
 hl.window_rule({
 	match = { tag = "popup" },
 	float = true,
@@ -479,6 +480,25 @@ hl.layer_rule({ match = { namespace = "swaync-notification-window" }, blur = tru
 
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, ignore_alpha = 0.5 })
 hl.layer_rule({ match = { namespace = "swaync-notification-window" }, ignore_alpha = 0.5 })
+
+-- hide notifications from screen sharing / screencopy (blacks out the whole popup column)
+-- hl.layer_rule({ match = { namespace = "swaync-notification-window" }, no_screen_share = true })
+
+-- swaync DND while screen is shared; event args: active, type, monitor name
+local screenshare_sessions = 0
+hl.on("screenshare.state", function(active)
+	if active then
+		screenshare_sessions = screenshare_sessions + 1
+		if screenshare_sessions == 1 then
+			hl.exec_cmd(os.getenv("HOME") .. "/.config/scripts/screenshare_dnd on")
+		end
+	else
+		screenshare_sessions = math.max(screenshare_sessions - 1, 0)
+		if screenshare_sessions == 0 then
+			hl.exec_cmd(os.getenv("HOME") .. "/.config/scripts/screenshare_dnd off")
+		end
+	end
+end)
 
 -- Smart gaps
 hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })

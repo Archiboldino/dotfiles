@@ -26,6 +26,7 @@
     "custom/kdeconnect",
     "pulseaudio",
     "clock",
+    "custom/notifications",
   ],
   "hyprland/language": {
     "format": "{short}",
@@ -45,6 +46,25 @@
     "exec": "hyprctl activewindow -j | jq -r '.tags | join(\" \")'",
     "interval": 10,
     "format": "[{}]",
+  },
+  "custom/notifications": {
+    "exec": "swaync-client -swb",
+    "return-type": "json",
+    "format": "{icon} {text}",
+    "format-icons": {
+      "notification": "󰂚",
+      "none": "󰂚",
+      "dnd-notification": "󰂛",
+      "dnd-none": "󰂛",
+      "inhibited-notification": "󰂚",
+      "inhibited-none": "󰂚",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰂛",
+    },
+    "escape": true,
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "on-click-middle": "swaync-client -C -sw",
   },
   "custom/power_profile": {
     "exec": "sensors | grep cpu_fan | awk '{print $2}'",
