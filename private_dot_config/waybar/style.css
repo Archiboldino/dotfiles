@@ -34,17 +34,14 @@ tooltip {
 
 #workspaces button.focused {
   color: #a6adc8;
-  /*border-radius: 20px;*/
 }
 
 #workspaces button.urgent {
   color: #FF111b;
-  /*border-radius: 20px;*/
 }
 
 #workspaces button:hover {
   color: #cdd6f4;
-  /*border-radius: 20px;*/
 }
 
 #custom-power_profile,
@@ -58,16 +55,13 @@ tooltip {
 #network,
 #bluetooth,
 #temperature,
+#memory,
 #language,
 #tray,
 #custom-kdeconnect,
 #custom-notifications,
 #backlight {
-  /*opacity: 0.8;*/
-  /*padding: 0px 5px;*/
   margin-left: 10px;
-  /*margin-right: 5px;*/
-  /*margin-top: 5px;*/
 }
 
 #custom-weather {
@@ -90,19 +84,15 @@ tooltip {
   color: #89b4fa;
 }
 
-#backlight {
-  /*border-radius: 20px 0px 0px 20px;*/
-  padding-left: 7px;
+#memory.warning {
+  color: #fab387;
 }
 
-#tray {
-  /*border-radius: 20px;*/
-  margin-left: 5px;
-  padding: 0px 4px;
+#memory.critical {
+  color: #eba0ac;
 }
 
 #workspaces {
-  /*border-radius: 20px;*/
   margin-left: 5px;
   padding-right: 0px;
 }
@@ -124,8 +114,6 @@ tooltip {
 
 #custom-power_profile {
   color: #a6e3a1;
-  /*border-left: 0px;*/
-  /*border-right: 0px;*/
 }
 
 #window {
@@ -136,64 +124,40 @@ tooltip {
 #waybar.fullscreen #window {
   color: white;
   opacity: 0.5;
-  /*border-color: #a6adc8;*/
 }
 
 #clock {
   color: #fab387;
-  /*border-radius: 20px;*/
-  margin-left: 5px;
-  /*margin-right: 10px;*/
-  /*border-right: 0px;*/
   transition: 0.3s;
-  padding-left: 7px;
 }
 
 #network {
   color: #f9e2af;
-  /*border-radius: 20px 0px 0px 20px;*/
-  /*border-left: 0px;*/
-  /*border-right: 0px;*/
 }
 
 #bluetooth {
   color: #89b4fa;
-  /*border-radius: 20px;*/
   margin-right: 10px
 }
 
 #pulseaudio {
   color: #89b4fa;
-  /*border-left: 0px;*/
-  /*border-right: 0px;*/
 }
 
 #pulseaudio.microphone {
   color: #cba6f7;
-  /*border-left: 0px;*/
-  /*border-right: 0px;*/
-  /*border-radius: 0px 20px 20px 0px;*/
   margin-right: 5px;
   padding-right: 8px;
 }
 
 #battery {
   color: #a6e3a1;
-  /*border-radius: 0 20px 20px 0;*/
-  margin-right: 5px;
-  /*border-left: 0px;*/
 }
 
 #custom-kdeconnect {
   color: #f9e2af;
-  /*border-radius: 0 20px 20px 0;*/
-  margin-right: 5px;
-  /*border-left: 0px;*/
 }
 
 #custom-gpu_wakeup {
   color: red;
-  /*border-radius: 0 20px 20px 0;*/
-  /* margin-right: 5px; */
-  /*border-left: 0px;*/
 }
