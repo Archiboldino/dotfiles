@@ -1,6 +1,6 @@
 [user]
 	name = Nikita Zabaikin
-	email = nikita.zabaikin@wickes.co.uk
+	email = vladlihovid@gmail.com
 [core]
 	autocrlf = input
 	compression = 0
@@ -30,3 +30,11 @@
     cmd = "nvim -d \"$REMOTE\" \"$LOCAL\""
 [difftool]
 	prompt = false
+[credential "https://gitlab.com"]
+	helper = 
+	helper = !/usr/bin/glab auth git-credential
+[url "https://gitlab.com/"]
+	insteadOf = git@gitlab.com:
+	insteadOf = ssh://git@gitlab.com/
+[includeIf "gitdir:~/PROG/cloudshop/"]
+	path = ~/.gitconfig-cloudshop
