@@ -1,0 +1,24 @@
+# mpv shaders: FSRCNNX (luma upscale), KrigBilateral (chroma upscale), SSimDownscaler
+[".config/mpv/shaders/FSRCNNX_x2_8-0-4-1.glsl"]
+type = "file"
+url = "https://github.com/igv/FSRCNN-TensorFlow/releases/latest/download/FSRCNNX_x2_8-0-4-1.glsl"
+refreshPeriod = "672h"
+
+[".config/mpv/shaders/KrigBilateral.glsl"]
+type = "file"
+url = "https://gist.githubusercontent.com/igv/a015fc885d5c22e6891820ad89555637/raw/KrigBilateral.glsl"
+refreshPeriod = "672h"
+
+[".config/mpv/shaders/SSimDownscaler.glsl"]
+type = "file"
+url = "https://gist.githubusercontent.com/igv/36508af3ffc84410fe39761d6969be10/raw/SSimDownscaler.glsl"
+refreshPeriod = "672h"
+
+# AMD CAS sharpening (runs after FSRCNNX). The filter drops a changelog comment
+# containing "//!", which libplacebo misparses as a directive and fails to compile.
+[".config/mpv/shaders/CAS-scaled.glsl"]
+type = "file"
+url = "https://gist.githubusercontent.com/agyild/bbb4e58298b2f86aa24da3032a0d2ee6/raw/CAS-scaled.glsl"
+refreshPeriod = "672h"
+filter.command = "sed"
+filter.args = ["-e", '\#^// .*//!#d']

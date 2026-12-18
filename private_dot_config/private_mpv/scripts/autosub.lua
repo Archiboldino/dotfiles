@@ -1,10 +1,10 @@
 -- Download subtitles with subliminal when a local video has none.
 -- Subtitles go to <video dir>/Subs when the video sits at least `min_depth` folders below $HOME
 -- (e.g. ~/Downloads/Show/) or anywhere on a mounted drive (`media_dirs`), otherwise to `cache_dir`.
--- Both are searched via sub-file-paths. Subtitles not matched by file hash are synced to the audio
--- with alass; matches for the wrong episode are dropped. Options: script-opts/autosub.conf.
--- Manual (forced) download: script-binding autosub/download, which re-downloads and syncs every subtitle,
--- hash matches included
+-- Both are searched via sub-file-paths. Matches for the wrong episode are dropped.
+-- Options: script-opts/autosub.conf.
+-- Manual (forced) download: script-binding autosub/download, which re-downloads every subtitle and
+-- syncs it to the audio with alass, hash matches included
 
 local mp = require("mp")
 local msg = require("mp.msg")
@@ -21,7 +21,7 @@ local opts = {
 	media_dirs = "/run/media,/media,/mnt", -- comma-separated mount roots, videos below them always use subs_dir
 	cache_dir = "~~cache/subs", -- fallback for videos in shallow or non-home folders
 	strict = true, -- drop subtitles not matching season+episode (or title for movies)
-	sync = true, -- sync subtitles not matched by hash with alass
+	sync = true, -- sync subtitles with alass on manual (forced) download
 }
 options.read_options(opts, "autosub")
 
@@ -255,7 +255,9 @@ local function download(force)
 	local tracks = mp.get_property_native("track-list", {})
 	local languages = split(opts.languages)
 
-	local args = { "subliminal", "download", "-vv", "-d", dir }
+	-- -n: drop [...] tags (except [01x02]) before guessing, they get mistaken for the title,
+	-- e.g. "Show [Ukr, Eng] [Group]/Season 01 [Ukr, Eng]/[01x01] Name [Ukr, Eng].mkv"
+	local args = { "subliminal", "download", "-vv", "-d", dir, "-n", [=[s/\[(?!\d+x\d+\])[^]]*\]//g]=] }
 	for _, lang in ipairs(languages) do
 		table.insert(args, "-l")
 		table.insert(args, lang)
@@ -314,7 +316,7 @@ local function download(force)
 				dropped = dropped + 1
 			else
 				kept = kept + 1
-				if opts.sync and (force or not (m and m.hash)) then
+				if opts.sync and force then
 					mp.osd_message("autosub: syncing " .. f.code .. "…", 10)
 					if sync_file(path, f.path, find_audio(tracks, f.code), wavs) then
 						synced = synced + 1
@@ -346,7 +348,11 @@ local function download(force)
 			for _, id in ipairs(rewritten) do
 				mp.commandv("sub-reload", id)
 			end
-			mp.osd_message(("autosub: %d loaded, %d synced"):format(kept, synced))
+			if opts.sync and force then
+				mp.osd_message(("autosub: %d loaded, %d synced"):format(kept, synced))
+			else
+				mp.osd_message(("autosub: %d loaded"):format(kept))
+			end
 		end
 	end)
 end
