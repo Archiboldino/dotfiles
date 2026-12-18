@@ -1,4 +1,5 @@
 key.txt.age
+AGENTS.md
 {{ if ne .chezmoi.os "linux" }}
 .config/hypr
 .config/waybar
