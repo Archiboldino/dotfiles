@@ -1,7 +1,7 @@
 return {
   {
     "lambdalisue/vim-suda",
-    setup = function()
+    init = function()
       vim.g.suda_smart_edit = 1
       vim.api.nvim_create_user_command("W", "SudaWrite", {})
     end,

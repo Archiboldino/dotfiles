@@ -12,6 +12,10 @@ vim.keymap.set("i", "kk", "<Esc>", { desc = "Move to normal from insert mode" })
 
 vim.keymap.set("n", "<C-I>", "<C-I>", { noremap = true, desc = "Jumplist forward" })
 
+vim.keymap.set("n", "cq", function()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear multicursors" })
+
 vim.keymap.set("n", "<leader>jn", "<cmd>%!jq --sort-keys .<CR>", { desc = "Normalize JSON" })
 
 local function to_minus_register(key)
