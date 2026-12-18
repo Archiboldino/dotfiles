@@ -21,18 +21,20 @@ fish_add_path $HOME/.cargo/bin
 fish_add_path $BUN_INSTALL/bin
 
 
-bind ctrl-x,ctrl-e edit_command_buffer
+if status is-interactive
+    bind ctrl-x,ctrl-e edit_command_buffer
 
-alias fm=yazi
-alias vim=nvim
-alias weather="curl wttr.in"
-alias icat="kitten icat"
-alias cat=bat
-alias che="chezmoi edit --apply"
-alias chel="lazygit -p ~/.local/share/chezmoi/"
-alias g=git
-alias diff="nvim -d"
-alias yas="yes | yay"
+    alias fm=yazi
+    alias vim=nvim
+    alias weather="curl wttr.in"
+    alias icat="kitten icat"
+    alias cat=bat
+    alias che="chezmoi edit --apply"
+    alias chel="lazygit -p ~/.local/share/chezmoi/"
+    alias g=git
+    alias diff="nvim -d"
+    alias yas="yes | yay"
 
-alias today="curl -s 'https://app.yasno.ua/api/blackout-service/public/shutdowns/regions/25/dsos/902/planned-outages' | jq '.[\"27.1\"].today.slots.[] | select(.type == \"Definite\") | .start |= (. * 60 | strftime(\"%H:%M\")) | .end |= (. * 60 | strftime(\"%H:%M\"))'"
-alias tomorrow="curl -s 'https://app.yasno.ua/api/blackout-service/public/shutdowns/regions/25/dsos/902/planned-outages' | jq '.[\"27.1\"].tomorrow.slots.[] | select(.type == \"Definite\") | .start |= (. * 60 | strftime(\"%H:%M\")) | .end |= (. * 60 | strftime(\"%H:%M\"))'"
+    alias today="curl -s 'https://app.yasno.ua/api/blackout-service/public/shutdowns/regions/25/dsos/902/planned-outages' | jq '.[\"27.1\"].today.slots.[] | select(.type == \"Definite\") | .start |= (. * 60 | strftime(\"%H:%M\")) | .end |= (. * 60 | strftime(\"%H:%M\"))'"
+    alias tomorrow="curl -s 'https://app.yasno.ua/api/blackout-service/public/shutdowns/regions/25/dsos/902/planned-outages' | jq '.[\"27.1\"].tomorrow.slots.[] | select(.type == \"Definite\") | .start |= (. * 60 | strftime(\"%H:%M\")) | .end |= (. * 60 | strftime(\"%H:%M\"))'"
+end

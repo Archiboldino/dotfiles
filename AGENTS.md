@@ -35,7 +35,7 @@ Don't run `chezmoi apply` without the user's go-ahead — it overwrites live con
 
 - `.chezmoi.toml.tmpl` — chezmoi config: age encryption (identity `~/.config/chezmoi/key.txt`), `[add] secrets = "error"`, no auto-commit/push, editor `nvim`.
 - `.chezmoiignore` — always skips `key.txt.age` and `AGENTS.md`; on non-Linux hosts also skips Linux-desktop-only configs (hypr, waybar, swaync, systemd, tofi, uwsm, sunsetr, yay, handlr, `mimeapps.list`, `wall.png`, `chromium-flags.conf`). Add new Linux-only configs here.
-- `.chezmoiexternal.toml` — external files pulled by URL (currently all commented out).
+- `.chezmoiexternal.toml` — external files pulled by URL: mpv shaders (FSRCNNX, KrigBilateral, SSimDownscaler, CAS-scaled) into `~/.config/mpv/shaders/`, refreshed every 4 weeks.
 - `key.txt.age` — passphrase-encrypted age identity. `run_onchange_before_decrypt-private-key.sh.tmpl` decrypts it to `~/.config/chezmoi/key.txt` on first apply.
 
 ## Secrets
@@ -46,14 +46,14 @@ Don't run `chezmoi apply` without the user's go-ahead — it overwrites live con
 
 ## What's in here
 
-- **Shell**: fish is the main shell (`private_dot_config/fish/`). `config.fish.tmpl` sources the CachyOS fish config on Linux, sets aliases and `PATH` (incl. `~/.config/scripts`). Plugins via fisher (`fish_plugins`: nvm.fish, zoxide.fish, tide); files under `functions/`, `completions/`, `conf.d/` are mostly plugin-generated — don't hand-edit those. `dot_zshrc` is secondary.
+- **Shell**: fish is the main shell (`private_dot_config/fish/`). `config.fish.tmpl` sources the CachyOS fish config on Linux, sets env and `PATH` (incl. `~/.config/scripts`); key binds and aliases live inside `if status is-interactive`. Plugins via fisher (`fish_plugins`: nvm.fish, zoxide.fish, tide); files under `functions/`, `completions/`, `conf.d/` are mostly plugin-generated — don't hand-edit those. `dot_zshrc` is secondary.
 - **Hyprland** (`private_dot_config/hypr/`): `hyprland.lua` is the current, actively edited config (Lua API, `hl.*`; type stubs at `/usr/share/hypr/stubs` via `.luarc.json`). `hyprland.conf` (and `workspaces.conf`, which only it uses) is the older hyprlang config and is stale. Monitors come from hyprmoncfg: `hyprland.lua` `dofile`s `~/.config/hypr/hyprmoncfg-monitors.lua` (unmanaged, written by hyprmoncfg) if it exists; `create_monitors.lua` is an older hyprmoncfg snapshot that chezmoi only creates as `monitors.lua` when missing. Also `hypridle.conf`, `hyprlock.conf`, `hyprpaper.conf`.
 - **Session**: uwsm (`uwsm/env-hyprland` sets `AQ_DRM_DEVICES` and `XCURSOR_SIZE`; `uwsm/default-id` = `hyprland-uwsm.desktop`). Session daemons run as systemd user services enabled outside this repo (waybar, swaync, hypridle, hyprpaper, hyprpolkitagent, sunsetr, gnome-keyring, syncthing, psd, hyprmoncfgd), not from `hyprland.lua`; that file only starts apps with `uwsm app -- <cmd>` (`-s b` for background ones) plus a few one-shot commands. `scripts/tofi-uwsm` launches apps from tofi through uwsm.
 - **Desktop bits**: waybar (`config.jsonc` for the bars, shared module definitions in `modules.jsonc` pulled in via `include`, `style.css`, `scripts/waybar-wttr.py`), swaync, tofi launcher, sunsetr (+ `presets/`), `wall.png` wallpaper, `mimeapps.list` + handlr. The only units kept in `systemd/user/` are `reset-gamma.service`/`.timer`.
-- **Scripts**: `private_dot_config/scripts/` — small shell helpers, mostly bound to Hyprland keys (screenshots, monitor/workspace moves, brightness, lock, power profiles, screen-share DND, restic backup via `start-backup`). New scripts need the `executable_` prefix.
+- **Scripts**: `private_dot_config/scripts/` — small shell helpers, mostly bound to Hyprland keys (screenshots, monitor/workspace moves, brightness, lock, power profiles, screen-share DND, restic backup via `start-backup`, which backs up, prunes, then checks a random 5% of repo data). New scripts need the `executable_` prefix.
 - **Editor**: Neovim on LazyVim (`private_dot_config/nvim/`). Custom plugin specs go in `lua/plugins/*.lua`, settings in `lua/config/`. Lua is formatted with stylua (2 spaces, width 120 — see `stylua.toml`). `dot_ideavimrc` for JetBrains.
 - **Terminal/TUI**: kitty (Tokyo Night Storm theme, quick-access terminal, launch actions), tmux, lazygit, yazi (plugins pinned in `package.toml`, custom plugin in `plugins/smart-switch.yazi`), mpv (`private_mpv/`, with scripts), qalculate, satty.
-- **Other**: `dot_gitconfig`, `dot_ssh/config`, `dot_docker/config.json`, yay, psd, chromium flags, restic (`restic/paths` = backup file list), subliminal (subtitle downloader).
+- **Other**: `dot_gitconfig` (global identity is personal; `includeIf "gitdir:~/PROG/cloudshop/"` loads `dot_gitconfig-cloudshop` with the work email), `dot_ssh/config`, `dot_docker/config.json`, yay, psd, chromium flags, restic (`restic/paths` = backup file list), subliminal (subtitle downloader).
 
 ## Conventions
 

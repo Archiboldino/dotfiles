@@ -456,6 +456,13 @@ hl.window_rule({
 
 hl.window_rule({ match = { tag = "game" }, render_unfocused = true, no_screen_share = true })
 
+hl.window_rule({
+	name = "jetbrains_toolbox_center",
+	match = { class = "^(jetbrains-toolbox)$" },
+	float = true,
+	center = true,
+})
+
 -- -- Fix odd behaviors in IntelliJ IDEs --
 --! Fix focus issues when dialogs are opened or closed
 -- hl.window_rule({ match = { class = "^(jetbrains-.*)$", float = true }, window_dance = true })
