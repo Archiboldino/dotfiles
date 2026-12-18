@@ -11,3 +11,4 @@ restic -r "$REPO" --password-file "$PW" backup --files-from "$PATHS" \
 restic -r "$REPO" --password-file "$PW" forget --prune \
   --keep-daily 7 --keep-weekly 4 --keep-monthly 6 \
   --group-by host,tag
+restic -r "$REPO" --password-file "$PW" check --read-data-subset=5%
