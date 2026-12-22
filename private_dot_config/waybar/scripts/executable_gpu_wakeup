@@ -1,0 +1,17 @@
+#!/bin/bash
+gdbus monitor --system --dest org.opengamingcollective.cardwire \
+  --object-path /org/opengamingcollective/cardwire/Gpu/1 |
+  while read -r line; do
+    case "$line" in
+    *.PowerStateChanged\ *) state=${line#*\'} state=${state%%\'*} ;;
+    # Command start
+    "The name "*" is owned by "*) state=$(cardwire gpu 1 --power 2>/dev/null) ;;
+    # Daemon is down
+    "The name "*) state= ;;
+    *) continue ;;
+    esac
+    case "${state,,}" in
+    "" | d3cold) echo ;;
+    *) echo a ;;
+    esac
+  done

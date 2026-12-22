@@ -76,9 +76,8 @@
   },
   "custom/gpu_wakeup": {
     "tooltip": false,
-    "exec-if": "[ $(cardwire gpu 1 --power) != 'D3cold' ]",
-    "exec": "echo 'a'",
-    "interval": 5,
+    "exec": "~/.config/waybar/scripts/gpu_wakeup",
+    "restart-interval": 5,
     "format": "",
   },
   "custom/kdeconnect": {
