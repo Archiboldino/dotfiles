@@ -482,14 +482,13 @@ hl.window_rule({
 -- hl.window_rule({ match = { class = "^(jetbrains-.*)" }, no_initial_focus = true, opacity = "0.9 0.9" })
 -- hl.window_rule({ match = { class = "^(jetbrains-.*)" }, opacity = "1.0 override" })
 
+hl.window_rule({ match = { class = "^(firefox)$" }, no_blur = true })
+
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, blur = true })
 hl.layer_rule({ match = { namespace = "swaync-notification-window" }, blur = true })
 
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, ignore_alpha = 0.5 })
 hl.layer_rule({ match = { namespace = "swaync-notification-window" }, ignore_alpha = 0.5 })
-
--- hide notifications from screen sharing / screencopy (blacks out the whole popup column)
--- hl.layer_rule({ match = { namespace = "swaync-notification-window" }, no_screen_share = true })
 
 -- swaync DND while screen is shared; event args: active, type, monitor name
 local screenshare_sessions = 0
