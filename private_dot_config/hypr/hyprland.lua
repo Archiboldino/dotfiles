@@ -368,7 +368,8 @@ hl.bind("CTRL + ALT + XF86KbdBrightnessUp", hl.dsp.exec_cmd("ddcci_brightness -s
 -- hl.bind("CTRL + ALT + XF86KbdBrightnessDown", hl.dsp.exec_cmd("ddcci_brightness -set 10"))
 hl.bind("CTRL + ALT + XF86MonBrightnessUp", hl.dsp.exec_cmd("ddcci_brightness -set 80"))
 hl.bind("CTRL + ALT + XF86MonBrightnessDown", hl.dsp.exec_cmd("ddcci_brightness -set 10"))
-hl.bind("XF86Launch3", hl.dsp.exec_cmd("kb_brightness_toggle"))
+hl.bind("XF86Launch3", hl.dsp.exec_cmd("toggle_profile")) -- Fn+F4
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("kb_brightness_toggle")) -- Fn+F6 sends SUPER+SHIFT+S
 hl.bind("XF86Launch4", hl.dsp.exec_cmd("toggle_profile"))
 hl.bind("XF86Launch1", hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))

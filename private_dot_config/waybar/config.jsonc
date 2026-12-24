@@ -8,6 +8,7 @@
       "tray",
       "hyprland/language",
       "privacy",
+      "temperature",
       "custom/gpu_wakeup",
       "custom/power_profile",
       "custom/weather",
